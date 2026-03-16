@@ -1,0 +1,407 @@
+/* ═══════════════════════════════════════════════════════════
+   CTF Attack Page — Terminal-style dark theme
+   ═══════════════════════════════════════════════════════════ */
+
+.ctf-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Header ──────────────────────────────────── */
+.ctf-header {
+  text-align: center;
+  padding: 20px 0;
+}
+.ctf-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.ctf-icon {
+  color: var(--accent-red);
+  animation: pulse-glow 2s infinite;
+}
+.ctf-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.ctf-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ── Target Input ────────────────────────────── */
+.ctf-input {
+  padding: 24px;
+}
+.ctf-input .panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ctf-input h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.target-input-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+.target-field {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+.ssh-creds-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ssh-field {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.ssh-port-field {
+  max-width: 100px;
+}
+
+/* ── Pipeline (updated for new stages) ────── */
+.pipeline-stages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+.stage.active {
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.15);
+  animation: pulse-glow 1.5s infinite;
+}
+.stage.done {
+  color: var(--accent-green);
+}
+.iteration-badge {
+  background: var(--accent-orange);
+  color: #000;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.ctf-pipeline {
+  padding: 16px 24px;
+}
+.pipeline-phases {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pipeline-phase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+.pipeline-phase.active {
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+.pipeline-phase.done {
+  color: var(--accent-green);
+}
+.phase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: all 0.3s ease;
+}
+.pipeline-phase.active .phase-dot {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  animation: pulse-glow 1.5s infinite;
+}
+.pipeline-phase.done .phase-dot {
+  background: var(--accent-green);
+}
+.phase-arrow {
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+.pipeline-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* ── Grid Layout ─────────────────────────────── */
+.ctf-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  min-height: 500px;
+}
+
+/* ── Terminal ────────────────────────────────── */
+.ctf-terminal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+.terminal-badge {
+  margin-left: auto;
+  background: var(--bg-tertiary);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.terminal-info {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  max-height: 600px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.terminal-block {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.terminal-line {
+  margin-bottom: 2px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+.terminal-line.command {
+  color: var(--accent-cyan);
+  font-weight: 600;
+  display: flex;
+  gap: 8px;
+}
+.terminal-line .prompt {
+  color: var(--accent-green);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+.terminal-line.reasoning {
+  color: var(--accent-yellow);
+  opacity: 0.8;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+.terminal-line.output {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.terminal-line.stderr {
+  color: var(--accent-red);
+  opacity: 0.8;
+  font-size: 0.78rem;
+}
+.terminal-line.exit-code {
+  color: var(--accent-orange);
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+.terminal-line.dim {
+  color: var(--text-muted);
+  opacity: 0.5;
+  animation: blink 1.5s infinite;
+}
+.reasoning-item {
+  font-size: 0.8rem;
+  border-left: 2px solid var(--accent-purple);
+  padding-left: 8px;
+}
+.reasoning-text {
+  color: var(--text-secondary);
+}
+
+/* ── Sidebar ─────────────────────────────────── */
+.ctf-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.findings-card {
+  padding: 16px;
+}
+.findings-card.flag-found {
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+  animation: pulse-glow 2s infinite;
+}
+.findings-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.findings-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.no-data {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+.flag-item {
+  padding: 8px 12px;
+  background: var(--accent-green-dim);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-green);
+}
+.flag-item code {
+  color: var(--accent-green);
+  font-weight: 700;
+}
+.cred-item {
+  padding: 6px 10px;
+  background: var(--accent-yellow-dim);
+  border: 1px solid rgba(255, 214, 0, 0.15);
+  border-radius: 6px;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.cred-item code {
+  color: var(--accent-yellow);
+}
+
+/* ── Port Items ──────────────────────────────── */
+.port-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+.port-num {
+  color: var(--accent-cyan);
+  font-weight: 700;
+  min-width: 50px;
+}
+.port-svc {
+  color: var(--accent-green);
+  min-width: 60px;
+}
+.port-ver {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* ── Error ────────────────────────────────────── */
+.ctf-error {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+.ctf-error h3 {
+  font-size: 1rem;
+  color: var(--accent-red);
+}
+.ctf-error p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ── Report ───────────────────────────────────── */
+.ctf-report {
+  padding: 24px;
+}
+.ctf-report .report-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ctf-report .report-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 900px) {
+  .ctf-grid {
+    grid-template-columns: 1fr;
+  }
+  .ctf-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .findings-card {
+    flex: 1;
+    min-width: 250px;
+  }
+}
+
+/* ── Spin icon ───────────────────────────────── */
+.spin-icon {
+  animation: spin 1s linear infinite;
+}

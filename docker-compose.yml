@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────
+# OSINT Agent — Docker Compose
+# Run: docker compose up -d
+# ─────────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+  osint-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: osint-agent
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Persist investigation reports
+      - ./reports:/app/reports
+    # Required for nmap SYN scans (optional, for advanced scanning)
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
